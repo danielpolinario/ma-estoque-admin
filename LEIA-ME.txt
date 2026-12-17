@@ -1,0 +1,4 @@
+MA | Estoque — PWA administrativo V16.1
+
+Crie um repositório separado para o painel administrativo. Envie os arquivos index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png e .nojekyll à raiz. Em Settings > Pages, selecione Deploy from a branch, main, / (root). Abra o endereço HTTPS publicado e instale pelo Chrome ou Edge.
+Não substitua o repositório do APK. O banco é o mesmo; não há migração SQL nesta atualização. O primeiro acesso no endereço novo exige login. O código publicado no Pages pode ser acessível publicamente; o banco deve manter RLS e permissões restritas. Não publique senhas ou chaves privilegiadas. Sem internet, não há movimentações. Atualize index.html no mesmo endereço para novas versões; mantenha os demais arquivos PWA e as tags de registro. Feche e reabra o aplicativo para carregar a versão nova.
