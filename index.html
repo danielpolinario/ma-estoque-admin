@@ -1,0 +1,1700 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MA | Estoque</title><meta name="theme-color" content="#087e82"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>
+:root{--nav:#132637;--ink:#172b3a;--muted:#64748b;--bg:#f3f6f8;--line:#dde5eb;--accent:#087e82;--accent2:#e3f4f3;--white:#fff;--red:#b42318;--amber:#a15c08}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;font-weight:650;white-space:nowrap}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #48bdbd;outline-offset:2px}button.primary{background:var(--accent);color:white}button.secondary{background:white;border:1px solid var(--line);color:var(--ink)}button.subtle{background:var(--accent2);color:#066669;padding:7px 10px}button.danger{color:var(--red);background:#fff0ef}a{color:var(--accent);text-decoration:none;font-weight:600}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:white;display:flex;flex-direction:column;padding:26px 17px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;margin:0 3px 38px}.mark{display:grid;place-items:center;background:#0d9091;width:41px;height:41px;border-radius:10px;font-weight:800;font-size:21px}.brand strong{font-size:15px;display:block;letter-spacing:.04em}.brand small{color:#a8c0cd}.navlabel{font-size:10px;letter-spacing:.14em;color:#9ab1bf;padding:0 10px 9px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;color:#c4d3de;text-align:left;display:flex;align-items:center;gap:12px;font-weight:550;padding:12px}.nav button.active{background:#284556;color:#fff;box-shadow:inset 3px 0 #40c5bd}.nav button:hover{background:#244251}.nav svg,.brand svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}.foot{margin-top:auto;color:#a8c0cd;font-size:12px;padding:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#50d2a7;margin-right:7px}.dot.off{background:#ef7777}main{padding:29px 32px 42px;min-width:0;max-width:1800px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}h1{font-size:29px;letter-spacing:-.04em;line-height:1.15;margin:5px 0 5px}h2{font-size:18px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 5px #13263705}.metric{padding:18px;min-width:0}.metric .k{color:var(--muted);font-weight:600;font-size:12px}.metric .v{font-size:31px;font-weight:750;letter-spacing:-.055em;margin:7px 0 1px;font-variant-numeric:tabular-nums}.metric .s{font-size:11px;color:var(--muted)}.metric.warn .v{color:var(--amber)}.metric.zero .v{color:var(--red)}.notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:#fff7e6;border:1px solid #f1d6a1;border-radius:10px;color:#7b4b0a;margin-bottom:19px}.notice button{color:#7b4b0a;background:#f8e9c8;padding:6px 10px}.panelhead{padding:20px 18px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:9px;flex-wrap:wrap;padding:0 18px 16px;align-items:center}.filters input{flex:1;min-width:190px}.filters select{max-width:220px;min-width:120px}input,select,textarea{border:1px solid #cdd8e0;border-radius:7px;background:#fff;padding:10px 11px;color:var(--ink);min-width:0;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #087e8217}.filters select{width:auto}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th{background:#f7f9fa;font-size:11px;text-transform:uppercase;letter-spacing:.045em;color:#607282;font-weight:700;padding:11px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #e9eef1;vertical-align:middle}th:first-child,td:first-child{padding-left:18px}th:last-child,td:last-child{padding-right:18px}tbody tr:hover{background:#f8fbfc}.num{text-align:right;font-variant-numeric:tabular-nums}.stock{font-size:16px;font-weight:750}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:700;background:#e3f3ed;color:#156d50}.pill.low{background:#fff1d7;color:#8d5109}.pill.empty{background:#fce8e7;color:var(--red)}.pill.gray{background:#e9edf0;color:#61717e}.rowactions{display:flex;gap:5px}.rowactions button{padding:6px 8px;font-size:12px}.emptymsg{text-align:center;padding:45px 15px!important;white-space:normal;color:var(--muted)}.bottom{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px}.hide,[hidden]{display:none!important}.overlay{position:fixed;inset:0;background:#10233388;display:grid;place-items:center;z-index:20;padding:20px;overflow:auto}.modal{background:white;border-radius:15px;width:min(680px,100%);max-height:95vh;overflow:auto;box-shadow:0 20px 80px #112a3b44}.modal.small{width:min(440px,100%)}.modalhead{padding:20px 23px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.modalhead button{background:#f0f4f6;padding:7px 11px}.modalbody{padding:19px 23px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650}label small{font-weight:400;color:var(--muted)}textarea{resize:vertical;min-height:70px}.modalfoot{display:flex;justify-content:flex-end;gap:9px;border-top:1px solid var(--line);padding:15px 23px}.error{background:#fff0ef;color:var(--red);border-radius:7px;padding:9px 12px;margin-top:12px;white-space:normal}.balance{background:#edf5f6;border-radius:8px;padding:12px;margin-bottom:16px}.balance strong{font-size:20px}.toast{position:fixed;bottom:24px;right:24px;background:#183b39;color:#fff;padding:13px 18px;border-radius:9px;z-index:40;box-shadow:0 8px 25px #0003}.toast.bad{background:#942b23}.settings{padding:20px;display:grid;gap:20px}.settings section{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.settings section:last-child{border:0;padding-bottom:0}.settings h3{margin:0 0 5px}.settings a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:9px 12px;white-space:nowrap}.login{z-index:50}.login .modalbody{display:grid;gap:12px}.switch{display:flex;gap:7px}.switch button{flex:1;background:#f2f5f7;border:1px solid var(--line)}.switch button.on{background:var(--accent2);border-color:var(--accent);color:var(--accent)}.switch button.out.on{background:#fff0ef;border-color:#d9948d;color:var(--red)}@media(max-width:1100px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:24px 20px}.metrics{gap:8px}.metric{padding:14px}.metric .v{font-size:26px}}@media(max-width:760px){.shell{display:block}.sidebar{position:static;height:auto;padding:13px 12px}.brand{margin:0 0 12px}.navlabel,.foot{display:none}.nav{flex-direction:row;overflow:auto}.nav button{font-size:12px;padding:9px}.nav button.active{box-shadow:none}.nav svg{display:none}main{padding:19px 12px}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.formgrid{grid-template-columns:1fr}.notice{align-items:flex-start}.settings section{flex-direction:column;align-items:flex-start}.modalbody{padding:15px}.modalfoot{padding:12px 15px}}
+.move-picker{display:grid;gap:6px;min-width:0}.move-picker select[size]:not([size="1"]){padding:4px;height:auto;max-width:100%}.move-picker select option{padding:7px 9px}.move-picker select{max-width:100%}
+
+/* Terminal de retirada — modo local de teste */
+.kiosk-only{display:none}body.kiosk .kiosk-only{display:block}body.kiosk .kiosk-hide{display:none!important}body.kiosk .shell{display:block;min-height:100dvh}body.kiosk .sidebar{display:none}body.kiosk main{max-width:620px;margin:0 auto;padding:18px 14px 32px}body.kiosk .top{display:none}body.kiosk #localwarning{display:none}body.kiosk #rapidpage>.panel{max-width:none!important;padding:18px!important}body.kiosk .kiosk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}body.kiosk .kiosk-head strong{font-size:19px}body.kiosk .kiosk-head button{font-size:12px}body.kiosk .kiosk-banner{background:#fff4df;border:1px solid #e5c17a;border-radius:10px;padding:12px;font-size:13px;color:#80520a;margin-bottom:14px}body.kiosk .kiosk-title{font-size:26px;margin:0 0 5px}body.kiosk .kiosk-camera{display:grid;gap:10px;margin-top:15px}body.kiosk .kiosk-camera button{min-height:48px;font-size:16px}body.kiosk .camera-wrap{position:relative;background:#eef3f4;border-radius:12px;overflow:hidden;margin-top:12px}body.kiosk #qrvideo{display:block;width:100%;object-fit:contain;margin:0!important;max-height:45vh!important}body.kiosk .camera-wrap:has(video[hidden]){display:none}body.kiosk .scan-target{position:absolute;inset:18%;border:2px dashed #baf6e9;border-radius:12px;pointer-events:none}body.kiosk #quickstatus{border-radius:10px;padding:14px;background:#edf4f5;margin:14px 0 8px;min-height:52px}body.kiosk #quickstatus[data-result="ok"]{background:#e3f6e9;color:#17643b!important}body.kiosk #quickstatus[data-result="bad"]{background:#fff0ed;color:#a12a22!important}body.kiosk #quickresult .balance{margin-bottom:8px}body.kiosk #quickresult .balance strong{font-size:18px}body.kiosk #quickform{margin:8px 0!important}body.kiosk #quickform input{font-size:16px}body.kiosk .kiosk-manual{margin-top:14px}body.kiosk .kiosk-manual summary{font-size:14px;font-weight:650;cursor:pointer;padding:10px 0}body.kiosk .kiosk-counter{font-size:13px;color:var(--muted);margin-top:10px}body.kiosk .kiosk-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}body:not(.kiosk) .scan-target{display:none}
+
+.replenishment-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;width:100%;border:0;border-radius:12px;background:#b91c1c;color:#fff;padding:16px 20px;margin:0 0 18px;font-size:15px;cursor:pointer;box-shadow:0 3px 10px #b91c1c22}.replenishment-banner{white-space:normal;min-height:80px}.replenishment-copy{flex:1;min-width:0}.replenishment-symbol{font-size:25px;line-height:1}.replenishment-banner:hover{background:#991b1b}.replenishment-banner:focus-visible{outline:3px solid #fca5a5;outline-offset:3px}.replenishment-banner small{display:block;color:#fff;font-size:12px;margin-top:4px;font-weight:400}.replenishment-banner[data-state="clear"]{background:#166534}.replenishment-banner[data-state="offline"]{background:#475569}.replenishment-banner[hidden],#buyhead[hidden],#buytools[hidden],#stockexport[hidden]{display:none!important}.buyqty{font-weight:800;color:#b91c1c}.min-unset{color:#64748b;font-size:12px}#buytools{display:flex;gap:8px;flex-wrap:wrap}
+.reserve-number{min-width:42px;background:#edf5f6;color:#087e82;padding:7px 10px;border-radius:7px;font-weight:800}.reserve-number.has-reserve{background:#fff1d7;color:#91540a}.reserve-note{min-width:130px;max-width:230px;white-space:normal;overflow-wrap:anywhere}.available-cell{font-weight:800;color:#087e82}.reserve-action{color:#91540a}th.reserva-col[hidden],#retalhoLocal[hidden]{display:none!important}
+[id="moveNF"][hidden],[id="moveReserve"][hidden]{display:none!important}#moveReserve textarea{min-height:70px}
+#stockpage>.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){#stockpage>.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#stockpage>.metrics>.metric:last-child{grid-column:1/-1}}
+.minimum-edit{background:#e3f4f3;color:#066669;border:1px solid #b8dfdc;padding:5px 8px;font-size:13px;font-variant-numeric:tabular-nums}.minimum-edit:hover{background:#cfece9}.minimum-edit span[aria-hidden]{font-size:12px;margin-left:3px}#stockpage>#mainCards{grid-template-columns:repeat(3,minmax(0,1fr))}.actionmetric{text-align:left;white-space:normal;cursor:pointer;display:block;width:100%;font-weight:400}.actionmetric:hover{border-color:#087e82;background:#f5fbfa}.reservedmetric{border-color:#b5ded0;background:#f3fbf7}.reservedmetric .v{color:#08734f}#stockpage>#otherCards{grid-template-columns:repeat(2,minmax(0,1fr))}#otherCards>.metric:last-child{display:none}@media(max-width:760px){#stockpage>#mainCards{grid-template-columns:repeat(2,minmax(0,1fr))}#mainCards>.metric:last-child{grid-column:1/-1}} </style></head><body><div class="shell" inert aria-busy="true"><aside class="sidebar"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></div><div><strong>MA | ESTOQUE</strong><small>Gestão de matéria-prima</small></div></div><div class="navlabel">OPERAÇÃO</div><nav class="nav"><button class="active" data-page="estoque"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Estoque de Chapas</button><button data-page="catalogo">▤ Catálogo de materiais</button><button data-page="busca">⌕ Buscar retalho</button><button data-page="rapida">▣ Movimentação rápida</button><button data-page="movimentos"><svg viewBox="0 0 24 24"><path d="M4 7h16m-5-5 5 5-5 5M20 17H4m5-5-5 5 5 5"/></svg>Movimentações</button><button data-page="dados"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Dados e backup</button></nav><div class="foot"><div><span class="dot off" id="statusdot"></span><span id="conn">Conectando...</span></div><div id="updated" style="margin-top:5px"></div><div style="margin-top:5px;opacity:.75">V16</div></div></aside><main><div id="localwarning" style="padding:10px 14px;border-radius:8px;margin-bottom:15px;font-size:12px;color:#234b50;font-weight:600"></div><div class="top"><div><div class="eyebrow" id="pageEyebrow" hidden>Gestão de materiais</div><h1 id="title">Estoque de Chapas</h1><p id="subtitle" hidden></p></div><div class="actions" id="topactions"><button class="secondary" onclick="openMove()">↔ Movimentar</button><button class="primary" id="newitem" disabled title="Cadastro online será habilitado na próxima etapa">+ Nova chapa</button></div></div><button type="button" class="replenishment-banner" id="dashReplenishment" onclick="openReplenishment()" hidden><span class="replenishment-symbol" aria-hidden="true">⚠</span><span class="replenishment-copy"><strong id="dashReplenishmentText">Consultando estoque...</strong><small id="dashReplenishmentHint">Clique para visualizar a lista de compras.</small></span><span aria-hidden="true" style="font-size:24px">›</span></button><div id="dashboard" hidden><div class="metrics"><div class="metric"><div class="k">Chapas inteiras</div><div class="v" id="dchapas">—</div><div class="s" id="dchapasarea"></div></div><div class="metric"><div class="k">Retalhos disponíveis</div><div class="v" id="dretalhos">—</div><div class="s" id="dretalhosarea"></div></div><div class="metric"><div class="k">Área total disponível</div><div class="v" id="darea">—</div><div class="s">m² de material</div></div><div class="metric warn"><div class="k">Referências para reposição</div><div class="v" id="dalerta">—</div><div class="s">Chapas com mínimo configurado</div></div></div><div class="panel"><div class="panelhead"><div><h2>Estoque por material e espessura</h2><p>Saldo atual em unidades e área útil retangular.</p></div><button class="secondary" onclick="openReplenishment()">Ver reposição</button></div><div class="tablewrap"><table><thead><tr><th>Material / cor</th><th>Espessura</th><th>Chapas</th><th>Retalhos</th><th>Área (m²)</th></tr></thead><tbody id="dashrows"></tbody></table></div></div></div><div id="stockpage"><div class="metrics" id="mainCards"><button type="button" class="metric actionmetric" onclick="openRetalho()" id="retCard"><div class="k">Retalhos</div><div class="v" id="retCount">—</div><div class="s">Cadastrar novo retalho ›</div></button><div class="metric"><div class="k">Chapas em estoque</div><div class="v" id="mainQty">—</div><div class="s" id="mainArea"></div></div><button type="button" class="metric actionmetric reservedmetric" id="reservedCard" onclick="go('reservadas')"><div class="k">Chapas reservadas</div><div class="v" id="reservedCount">—</div><div class="s">Consultar lista de reservas ›</div></button></div><div class="metrics" id="otherCards"><div class="metric warn"><div class="k" id="itemMetricLabel">Chapas para reposição</div><div class="v" id="kitems">—</div><div class="s" id="itemMetricHint">Saldo disponível no mínimo ou abaixo</div></div><div class="metric"><div class="k"><span id="qtylabel">Chapas em estoque</span></div><div class="v" id="kqty">—</div><div class="s"><span id="areaTotal">Saldo total disponível</span></div></div><div class="metric zero" style="display:none"><div class="k">Sem estoque</div><div class="v" id="kzero">—</div><div class="s">Itens com saldo zerado</div></div></div><div class="notice hide" id="notice"><span id="noticetext"></span><button onclick="openReplenishment()">Ver reposição</button></div><div class="panel"><div class="panelhead"><div><h2 id="tabletitle">Inventário de chapas</h2><p id="tablehint">Quantidades em unidades; dimensões em milímetros.</p></div><a id="stockexport" href="#" onclick="exportCSV(false);return false">↓ Exportar CSV</a><div id="buytools" hidden><button type="button" class="secondary" onclick="exportReplenishment()">↓ Exportar lista de compras</button><button type="button" class="secondary" onclick="printReplenishment()">Imprimir lista</button></div></div><div class="filters"><input id="search" placeholder="Buscar: cristal 3, preto 2, código..." aria-label="Buscar estoque"><select id="fcor" aria-label="Cor"><option value="">Todas as cores</option></select><select id="fesp" aria-label="Espessura"><option value="">Espessuras</option></select><select id="fstatus" aria-label="Situação"><option value="ativos">Itens ativos</option><option value="baixo">Estoque baixo</option><option value="reservados">Com reserva</option><option value="zero">Sem estoque</option><option value="arquivados">Arquivados</option><option value="todos">Todos os itens</option></select></div><div class="tablewrap"><table><thead><tr><th>Código / descrição</th><th>Material / cor</th><th>Espessura</th><th>Dimensões (mm)</th><th id="retalhoLocal" hidden>Local</th><th class="num">Saldo físico</th><th class="num reserva-col">Reservado</th><th class="reserva-col">Observação da reserva</th><th class="num reserva-col">Disponível</th><th class="num">Mínimo</th><th id="buyhead" class="num" hidden>Comprar (un.)</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="stockrows"><tr><td colspan="11" class="emptymsg">Carregando estoque…</td></tr></tbody></table></div><div class="bottom"><span id="count"></span><span>Sincronização online a cada 5 s</span></div></div></div><div id="searchpage" hidden><div class="panel"><div class="panelhead"><div><h2>Localize retalhos disponíveis</h2><p>Consulte retalhos disponíveis por dimensões mínimas, material, cor e espessura.</p></div></div><div class="formgrid" style="padding:0 18px 18px"><label>Material<select id="smaterial"><option value="">Todos</option></select></label><label>Cor<select id="scor"><option value="">Todas</option></select></label><label>Espessura (mm)<select id="sesp"><option value="">Todas</option></select></label><label>Largura desejada (mm)<input type="number" id="sw" min="1" value="300"></label><label>Comprimento desejado (mm)<input type="number" id="sh" min="1" value="200"></label><label style="flex-direction:row;align-items:center"><input type="checkbox" id="srotate" checked style="width:auto">Permitir rotação de 90°</label></div><div class="tablewrap"><table><thead><tr><th>Retalho</th><th>Medidas</th><th>Local</th><th>Saldo</th><th>Ações</th></tr></thead><tbody id="searchrows"></tbody></table></div><div class="bottom" id="searchcount"></div></div></div><div id="movpage" hidden><div class="panel"><div class="panelhead"><div><h2>Histórico de movimentações</h2><p>Rastreabilidade de cada entrada e saída.</p></div><a href="#" onclick="exportCSV(true);return false">↓ Exportar CSV</a></div><div class="filters"><input id="msearch" placeholder="Buscar código, responsável, pedido..." aria-label="Buscar movimentos"><select id="mtype"><option value="">Todos os tipos</option><option>ENTRADA</option><option>SAÍDA</option></select><button class="secondary" id="clearitem" hidden onclick="historyItem='';mpage=1;loadMoves()">Limpar filtro de item</button></div><div class="tablewrap"><table><thead><tr><th>Data e hora</th><th>Chapa</th><th>Tipo</th><th class="num">Quantidade</th><th class="num">Anterior</th><th class="num">Posterior</th><th>Responsável</th><th>Referência</th></tr></thead><tbody id="movrows"></tbody></table></div><div class="bottom"><span id="mcount"></span><div class="actions"><button class="secondary" id="prev" onclick="mpage--;loadMoves()">Anterior</button><button class="secondary" id="next" onclick="mpage++;loadMoves()">Próxima</button></div></div></div></div><div id="rapidpage" hidden><div class="kiosk-only"><div class="kiosk-head"><strong>MA | ESTOQUE</strong><button class="secondary" type="button" onclick="exitKiosk()">Sair do terminal</button></div><div class="kiosk-banner"><b>Terminal separado</b><br>Integração do celular pendente.</div></div><div class="panel" style="padding:20px;max-width:780px"><div class="kiosk-only"><h1 class="kiosk-title">Retirada de material</h1><p>Escaneie uma chapa ou um retalho. Cada leitura válida baixa 1 unidade.</p><div class="kiosk-camera"><button class="primary" type="button" onclick="startCamera()">▣ Ativar câmera traseira</button><button class="secondary" type="button" onclick="stopCamera()">Parar câmera</button><button class="secondary" type="button" onclick="document.getElementById('photoqr').click()">Ler QR por foto (se compatível)</button></div></div><div class="kiosk-hide"><h2>Leitura rápida de QR Code</h2><p>Selecione a operação antes de escanear. Cada leitura confirmada movimenta uma unidade.</p><div class="formgrid"><label>Operação<select id="quicktype"><option value="SAÍDA">Saída −1</option><option value="ENTRADA">Entrada +1</option><option value="CONSULTA">Consultar material</option><option value="INVENTARIO">Contagem física (sem alterar saldo)</option></select></label><label>Modo<select id="quickmode"><option value="confirm">Confirmar leitura</option><option value="auto">Baixa automática</option></select></label></div></div><details id="kioskmanual" class="kiosk-manual" open><summary class="kiosk-only">Digitar código / usar leitor físico</summary><form id="quickform" style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap"><input id="quickcode" placeholder="Escaneie ou digite o código" autocomplete="off" style="flex:1;min-width:180px;padding:12px" required><button class="primary">Registrar / consultar</button></form></details><div class="kiosk-hide" style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="startCamera()">Abrir câmera</button><button class="secondary" onclick="stopCamera()">Fechar câmera</button><button class="secondary" onclick="document.getElementById('photoqr').click()">Ler foto do QR</button><input id="photoqr" type="file" accept="image/*" capture="environment" hidden></div><div class="camera-wrap"><video id="qrvideo" playsinline muted hidden style="width:100%;max-height:340px;margin-top:12px;border-radius:10px;background:#111"></video><div class="scan-target" aria-hidden="true"></div></div><p id="quickstatus" role="status" style="font-size:18px;font-weight:650"></p><div id="quickresult"></div><div class="kiosk-only kiosk-counter" id="kioskcount">Retiradas nesta sessão: 0</div><div class="kiosk-only kiosk-note">Retire a etiqueta da visão da câmera antes de escanear a próxima chapa. Se a câmera não estiver disponível, digite o código ou use um leitor físico.</div><div id="inventorybox" hidden><h3>Contagem física nesta sessão</h3><p>Não altera o estoque automaticamente. Confira a diferença antes de ajustar.</p><div id="countrows"></div><button class="secondary" onclick="downloadCount()">Exportar contagem CSV</button> <button class="secondary" onclick="if(confirm('Limpar contagem?')){counts={};renderCount()}">Limpar contagem</button></div><p class="muted kiosk-hide">Leitor USB/Bluetooth: configure sufixo Enter. Câmera e foto: dependem das permissões e do suporte do navegador. Sempre confira o aviso de gravação.</p></div></div><div id="datapage" hidden><div class="panel settings"><section><div><h3>Inventário completo</h3><p>CSV compatível com Excel, incluindo itens arquivados.</p></div><a href="#" onclick="exportCSV(false);return false">Baixar estoque</a></section><section><div><h3>Histórico completo</h3><p>CSV de todas as entradas e saídas registradas.</p></div><a href="#" onclick="exportCSV(true);return false">Baixar movimentos</a></section><section><div><h3>Cópia dos registros online</h3><p>Exporte uma cópia de consulta dos registros online. Não é um backup restaurável.</p></div><a href="#" onclick="backupLocal();return false">Baixar cópia JSON</a></section><section><div><h3>Importação de dados locais</h3><p>A migração de saldos e o restauro serão habilitados após a validação da conexão.</p></div></section><section><div><h3>Responsável pelas movimentações</h3><p id="whoami"></p><p>Identificação pelo usuário autenticado no Supabase.</p></div><button class="secondary" onclick="logout()">Sair da conta</button></section></div></div></main></div>
+<div id="dialog" class="overlay hide" role="dialog" aria-modal="true"><div class="modal"><div class="modalhead"><h2 id="dialogtitle"></h2><button onclick="closeDialog()" aria-label="Fechar">✕</button></div><form id="form"><div class="modalbody" id="dialogbody"></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeDialog()">Cancelar</button><button type="submit" class="primary" id="save">Salvar</button></div></form></div></div><div id="login" style="z-index:10000" class="overlay login hide"><div class="modal small"><div class="modalhead"><h2>Acesso ao estoque</h2></div><form id="loginform"><div class="modalbody"><p><span id="loginhint">Entre com o e-mail e a senha que você cadastrou em Authentication no Supabase.</span></p><label>E-mail<input name="usuario" type="email" required autocomplete="username"></label><label>Senha<input name="senha" type="password" required autocomplete="current-password"></label><div id="loginerror" class="error hide"></div><button class="primary">Entrar</button><p style="font-size:12px;color:#64748b;margin:10px 0 0">O acesso fica salvo neste navegador. Use Sair da conta em computadores compartilhados.</p><div id="restorecontrols" class="hide" style="margin-top:10px"><button type="button" class="secondary" onclick="restoreSession()">Reconectar sessão salva</button> <button type="button" class="secondary" onclick="logout()">Trocar usuário</button></div></div></form></div></div><div class="toast hide" id="toast" role="status"></div>
+<script>
+/* QR library: 
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+ */
+(function(){const mods={},cache={};function req(n){n=n.replace(/^\.\//,'');if(cache[n])return cache[n].exports;let m={exports:{}};cache[n]=m;mods[n](m,m.exports,req);return m.exports;}
+mods['QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+mods['QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+mods['QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+mods['QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+mods['QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+mods['QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+mods['QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+mods['QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+mods['QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+mods['index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+window.MAQR=req("index");window.MAQRE=req("QRErrorCorrectLevel");})();
+</script><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])), fmt=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3}), dt=s=>new Date(s).toLocaleString('pt-BR'),norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let operator='',items=[],page='estoque',historyItem='',mpage=1,moveSeq=0,loadSeq=0,dialogMode='',editing=null,moveKey='',moveType='ENTRADA',busy=false,toastTimer,firstLoad=true;
+
+
+const BASE='https://kzbpqmdosrefvlpwtihf.supabase.co';
+const PUBLIC_KEY='sb_publishable_rvf2Ugm7qhXmK918ZH08nQ_32IwFSOQ';
+const AUTH_STORE='MA_ESTOQUE_PWA_ADMIN_AUTH_KZBP_V1';
+let session=null, refreshPromise=null, epoch=0, online=false, persistence=true, startupWarning='', restoring=false, loginBusy=false;
+let state={itens:[],movimentos:[],operador:''};
+let pending=null;
+function makeUUID(){const a=crypto.getRandomValues(new Uint8Array(16));a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;let h=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+async function request(path,{method='GET',body,token}={}){
+ let response;try{response=await fetch(BASE+path,{method,headers:{apikey:PUBLIC_KEY,...(token?{Authorization:'Bearer '+token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(20000)})}catch(e){const err=Error('Sem resposta do banco online. Confira a conexão.');err.uncertain=true;throw err}
+ const text=await response.text();let data;try{data=JSON.parse(text)}catch{data=text}
+ if(!response.ok){let err=Error(data?.message||data?.msg||data?.error_description||data?.error||('Falha HTTP '+response.status));err.status=response.status;err.uncertain=response.status>=500;throw err}return data
+}
+function normalizeSession(d,previous=null){if(typeof d?.access_token!=='string'||!d.access_token||typeof d.refresh_token!=='string'||!d.refresh_token)throw Error('Sessão inválida.');const u=d.user||previous?.user||{};return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Number(d.expires_at)||Date.now()/1000+(Number(d.expires_in)||3600),user:{id:u.id||'',email:u.email||''}};}
+function savedSession(){try{const raw=localStorage.getItem(AUTH_STORE);return raw?normalizeSession(JSON.parse(raw)):null;}catch{persistence=false;return null;}}
+function setSession(d,save=true){session=normalizeSession(d,session);if(save)try{localStorage.setItem(AUTH_STORE,JSON.stringify(session));}catch{persistence=false;startupWarning='O navegador não permitiu salvar a sessão. Abra sempre pelo mesmo navegador e arquivo.';}}
+function forgetSaved(){try{localStorage.removeItem(AUTH_STORE)}catch{persistence=false;}}
+function sameUser(a,b){return !!a&&!!b&&(a.user.id&&b.user.id?a.user.id===b.user.id:a.user.email===b.user.email);}
+function authLock(fn){return navigator.locks?.request?navigator.locks.request(AUTH_STORE,fn):fn();}
+function authDenied(message){const err=Error(message);err.status=403;return err;}
+async function token(){if(!session)throw Error('Entre com seu e-mail e senha.');if(refreshPromise)return refreshPromise;
+ const e=epoch, initial=session;
+ if(persistence&&!loginBusy){const saved=savedSession();if(saved&&sameUser(initial,saved))session=saved;else if(persistence){clearSession('Sessão encerrada ou alterada neste navegador.',true);throw Error('Entre novamente.');}}
+ if(session.expires_at>Date.now()/1000+60)return session.access_token;
+ refreshPromise=authLock(async()=>{if(e!==epoch)throw Error('Sessão encerrada.');if(persistence&&!loginBusy){const saved=savedSession();if(saved&&sameUser(initial,saved))session=saved;else if(persistence){clearSession('Sessão encerrada ou alterada neste navegador.',true);throw Error('Entre novamente.');}}if(session.expires_at>Date.now()/1000+60)return session.access_token;
+ try{const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});if(e!==epoch)throw Error('Sessão encerrada.');const next=normalizeSession(d,session);if(!sameUser(initial,next))throw authDenied('Usuário da sessão mudou.');setSession(next,!loginBusy);return session.access_token;}catch(err){if(e===epoch&&[400,401,403].includes(err.status))clearSession('Sessão encerrada. Entre novamente.');throw err;}});
+ try{return await refreshPromise;}finally{refreshPromise=null;}}
+async function db(path,body){const e=epoch, t=await token();if(e!==epoch)throw Error('Sessão encerrada.');const r=await request('/rest/v1/'+path,{method:body===undefined?'GET':'POST',body,token:t});if(e!==epoch)throw Error('Sessão encerrada.');return r}
+function rpc(name,args={}){return db('rpc/'+name,args)}
+async function allRows(table,order='id.asc'){let all=[],offset=0;for(;;){let part=await db(table+'?select=*&order='+order+'&limit=500&offset='+offset);if(!Array.isArray(part))throw Error('Resposta inválida do banco.');all.push(...part);if(part.length<500)break;offset+=part.length;}return all}
+function rowItem(i){return {...i,...Object.fromEntries(['id','espessura','largura','comprimento','saldo','minimo','versao'].map(k=>[k,Number(i[k])])),reservado:i.reservado==null?null:Number(i.reservado)}}
+function disponivel(i){return Math.max(0,Number(i.saldo)-Number(i.reservado||0))}
+function reservasAtivas(){return items.length>0&&items.every(i=>Number.isInteger(i.reservado)&&i.reservado>=0&&i.reservado<=i.saldo)}
+function startupStock(){const shell=document.querySelector('.shell');shell.inert=true;shell.setAttribute('aria-busy','true');go('estoque');for(const id of ['kitems','kqty','kzero'])$(id).textContent='—';$('areaTotal').textContent='Consultando saldo';$('tablehint').textContent='Disponível = saldo físico − reservado.';$('stockrows').innerHTML='<tr><td colspan="11" class="emptymsg">Carregando estoque…</td></tr>';$('count').textContent='';$('conn').textContent='Conectando...';$('localwarning').textContent='Conectando ao estoque online…';$('localwarning').style.background='#e5f4f3';}
+function unlockStock(){const shell=document.querySelector('.shell');shell.inert=false;shell.removeAttribute('aria-busy');$('login').classList.add('hide');}
+function clearSession(message='',preserve=false){if(!preserve)forgetSaved();epoch++;session=null;online=false;isAdmin=false;operator='';items=[];state={itens:[],movimentos:[],operador:''};loadSeq++;moveSeq++;closeDialog();stopCamera();renderStock();renderSearch();renderDashboard();$('movrows').innerHTML='';$('quickresult').innerHTML='';$('whoami').textContent='';startupStock();$('login').classList.remove('hide');$('loginerror').textContent=message;$('loginerror').classList.toggle('hide',!message);$('restorecontrols').classList.toggle('hide',!preserve||!savedSession());$('loginhint').textContent='Entre com o e-mail e a senha que você cadastrou em Authentication no Supabase.';connectState(false);}
+async function logout(){if(busy||qrBusy||pending||retalhoPending){toast('Conclua ou confira a movimentação pendente antes de sair.',true);return}let t=session?.access_token||savedSession()?.access_token;clearSession();if(t)try{await request('/auth/v1/logout?scope=local',{method:'POST',token:t})}catch{} }
+function setLoginBusy(busy,restoringNow=false){const f=$('loginform');f.querySelector('button.primary').disabled=busy;f.elements.usuario.disabled=busy;f.elements.senha.disabled=busy;$('restorecontrols').classList.add('hide');if(restoringNow)$('loginhint').textContent='Conectando ao estoque... Verificando sua sessão salva.';}
+async function restoreSession(){if(restoring||loginBusy)return;const d=savedSession();if(!d){$('login').classList.remove('hide');return;}startupStock();$('login').classList.add('hide');restoring=true;setLoginBusy(true,true);$('loginerror').classList.add('hide');try{epoch++;setSession(d,false);const role=await rpc('ma_papel');if(role!=='admin')throw authDenied('Este usuário não tem permissão de administrador.');operator=session.user.email;state.operador=operator;await load(true);$('login').classList.add('hide');}catch(err){const preserve=!!savedSession()&&![401,403].includes(err.status);clearSession(preserve?'Não foi possível reconectar. '+err.message+' Tente reconectar quando houver internet.':err.message,preserve);}finally{restoring=false;setLoginBusy(false);if(!online&&savedSession())$('restorecontrols').classList.remove('hide');}}
+$('loginform').addEventListener('submit',async e=>{e.preventDefault();if(restoring||loginBusy)return;loginBusy=true;let f=e.target;const email=f.elements.usuario.value.trim(),password=f.elements.senha.value;setLoginBusy(true);$('loginerror').classList.add('hide');try{let d=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});epoch++;setSession(d,false);const role=await rpc('ma_papel');if(role!=='admin')throw authDenied('Este usuário não tem permissão de administrador.');operator=session.user.email||email;state.operador=operator;setSession({...session,user:{...session.user,email:operator}});f.elements.senha.value='';startupStock();await load(true);$('login').classList.add('hide');if(startupWarning)toast(startupWarning,true);}catch(err){const preserve=!!savedSession()&&![401,403].includes(err.status);clearSession(err.message,preserve);}finally{loginBusy=false;setLoginBusy(false);if(!online&&savedSession())$('restorecontrols').classList.remove('hide');}});
+function downloadFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function exportCSV(m){try{let fields=m?['id','data','codigo','descricao','tipo','quantidade','anterior','posterior','responsavel','referencia','origem','reserva_entrada','observacao_reserva_entrada']:['codigo','descricao','material','cor','espessura','largura','comprimento','local','saldo','reservado','observacao_reserva','minimo','categoria','ativo','observacoes'];let data=await allRows(m?'ma_movimentos':'ma_itens');let cell=v=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';downloadFile(m?'movimentacoes_MA_online.csv':'estoque_MA_online.csv','\ufeff'+[fields.join(';'),...data.map(r=>fields.map(k=>cell(typeof r[k]==='number'?String(r[k]).replace('.',','):r[k])).join(';'))].join('\r\n'),'text/csv;charset=utf-8')}catch(e){toast(e.message,true)}}
+async function backupLocal(){try{let [itens,movimentos]=await Promise.all([allRows('ma_itens'),allRows('ma_movimentos')]);downloadFile('MA_Consulta_online_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'MA-ONLINE-EXPORT-1',exportado:new Date().toISOString(),itens,movimentos},null,2),'application/json')}catch(e){toast(e.message,true)}}
+function updateLocalNotice(){const el=$('localwarning');el.textContent=online?'Estoque online • Base única do Supabase • Atualização a cada 5 segundos. Clique no mínimo para editar. Cadastro geral e estorno ainda não habilitados.': 'Sem conexão confirmada • Nenhum lançamento é salvo localmente. Confira o login e a internet.';el.style.background=online?'#e5f4f3':'#fff0ef'}
+async function api(url,d){const [path,query]=url.split('?');if(!session)throw Error('Entre no sistema.');if(path==='/api/itens'&&d===undefined){let role=await rpc('ma_papel');if(role!=='admin')throw authDenied('Acesso administrativo não autorizado.');let list=(await allRows('ma_itens')).map(rowItem);state.itens=list;return {itens:list,usuario:state.operador,admin:true}}
+ if(path==='/api/movimentos'&&d===undefined){let p=new URLSearchParams(query),all=await allRows('ma_movimentos','id.desc');state.movimentos=all;let a=all.filter(m=>(!p.get('item')||String(m.item_id)===p.get('item'))&&(!p.get('tipo')||m.tipo===p.get('tipo'))&&norm([m.codigo,m.descricao,m.cor,m.responsavel,m.referencia].join(' ')).includes(norm(p.get('busca')||''))),offset=(Math.max(1,Number(p.get('pagina'))||1)-1)*50;return {movimentos:a.slice(offset,offset+50),total:a.length}}
+ if(path==='/api/movimentos'&&d){let i=items.find(i=>i.id===Number(d.id));if(!i)throw Error('Material não encontrado.');let q=Number(d.quantidade);if(!Number.isSafeInteger(q)||q<1)throw Error('Informe uma quantidade inteira positiva.');let body={p_codigo:i.codigo,p_tipo:d.tipo,p_quantidade:q,p_chave:d.chave,p_referencia:d.referencia||''};let endpoint='ma_movimentar';if(d.tipo==='ENTRADA'&&d.reserva_entrada!==undefined){let r=Number(d.reserva_entrada||0),obs=String(d.observacao_reserva_entrada||'').trim();if(!Number.isSafeInteger(r)||r<0||r>q||(r>0&&!obs)||(r===0&&obs))throw Error('Confira a quantidade e a observação da reserva.');endpoint='ma_receber_com_reserva';body={p_codigo:i.codigo,p_quantidade:q,p_chave:d.chave,p_nf:String(d.referencia||'').trim(),p_reservado:r,p_observacao:obs};}let signature=JSON.stringify([endpoint,...Object.entries(body).filter(([k])=>k!=='p_chave')]);if(pending){if(pending.signature!==signature)throw Error('Há uma movimentação sem confirmação. Repita os mesmos dados antes de lançar outra.');body.p_chave=pending.body.p_chave;}pending={signature,body};try{let r=await rpc(endpoint,body);pending=null;return r}catch(e){if(!e.uncertain)pending=null;else{e.message+=' O lançamento pode ter sido gravado. Não faça uma nova operação: tente novamente com os mesmos dados.';}throw e}}
+ throw Error('Função ainda não habilitada na primeira versão online.');}
+function toast(msg,bad=false){const t=$('toast');t.textContent=msg;t.className='toast'+(bad?' bad':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),4500)}
+function connectState(ok){online=ok;$('statusdot').classList.toggle('off',!ok);$('conn').textContent=ok?'Conectado ao Supabase':'Sem conexão confirmada';if(ok)$('updated').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');updateLocalNotice();renderDashboard()}
+function needsReplenishment(i){return i.ativo&&i.categoria==='CHAPA'&&(i.saldo>0||i.ja_utilizado===true)&&Number(i.minimo)>0&&disponivel(i)<=Number(i.minimo)}
+function replenishmentList(){return items.filter(needsReplenishment).sort((a,b)=>disponivel(a)-disponivel(b)||a.codigo.localeCompare(b.codigo))}
+function suggestedBuy(i){return Math.max(0,Number(i.minimo)+1-disponivel(i))}
+function openReplenishment(){$('search').value='';$('fcor').value='';$('fesp').value='';$('fstatus').value='ativos';go('alertas')}
+function exportReplenishment(){if(!online){toast('Sem conexão confirmada. Atualize o estoque antes de exportar.',true);return}let rows=replenishmentList(),cell=v=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';downloadFile('MA_Lista_Reposicao.csv','\ufeff'+[['Código','Descrição','Material','Cor','Espessura (mm)','Largura (mm)','Comprimento (mm)','Saldo físico','Reservado','Disponível','Mínimo','Comprar (un.)'],...rows.map(i=>[i.codigo,i.descricao,i.material,i.cor,i.espessura,i.largura,i.comprimento,i.saldo,i.reservado??0,disponivel(i),i.minimo,suggestedBuy(i)])].map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+function printReplenishment(){if(!online){toast('Sem conexão confirmada. Atualize o estoque antes de imprimir.',true);return}let w=window.open('','_blank');if(!w){toast('Permita a abertura de janelas para imprimir.',true);return}w.opener=null;w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>MA | Lista de compras</title><style>body{font:14px Arial;margin:24px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #ccc;text-align:left}th{background:#eee}h1{font-size:22px}</style><h1>MA | Lista de reposição</h1><p>'+esc(new Date().toLocaleString('pt-BR'))+' — Sugestão: elevar o saldo disponível acima do mínimo.</p><table><thead><tr>'+['Código','Descrição','Esp. (mm)','Dimensões (mm)','Saldo físico','Reservado','Disponível','Mínimo','Comprar'].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+replenishmentList().map(i=>'<tr>'+[i.codigo,i.descricao,fmt(i.espessura),fmt(i.largura)+' × '+fmt(i.comprimento),i.saldo,i.reservado??0,disponivel(i),i.minimo,suggestedBuy(i)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></html>');w.document.close();w.focus();w.print()}
+function status(i){return !i.ativo?['Arquivado','gray']:i.saldo===0?['Sem estoque','empty']:disponivel(i)===0?['Total reservado','low']:i.minimo>0&&disponivel(i)<=i.minimo?['Baixo','low']:['Normal','']}
+function options(id,vals,label){let el=$(id),old=el.value;el.innerHTML='<option value="">'+label+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(['fesp','sesp'].includes(id)?fmt(v)+' mm':v)+'</option>').join('');if(vals.map(String).includes(old))el.value=old}
+async function load(propagate=false){if(!session){if(propagate)throw Error('Sessão encerrada.');return;}let seq=++loadSeq;try{const d=await api('/api/itens');if(seq!==loadSeq)return;items=d.itens;operator=d.usuario||'';isAdmin=!!d.admin;connectState(true);const active=items.filter(i=>i.ativo);options('fcor',[...new Set(active.map(i=>i.cor))].sort((a,b)=>a.localeCompare(b,'pt-BR')),'Todas as cores');options('fesp',[...new Set(active.map(i=>i.espessura))].sort((a,b)=>a-b),'Espessuras');options('smaterial',[...new Set(active.filter(i=>i.categoria==='RETALHO').map(i=>i.material))].sort(),'Todos os materiais');options('scor',[...new Set(active.filter(i=>i.categoria==='RETALHO').map(i=>i.cor))].sort(),'Todas as cores');options('sesp',[...new Set(active.filter(i=>i.categoria==='RETALHO').map(i=>i.espessura))].sort((a,b)=>a-b),'Todas as espessuras');renderStock();renderSearch();renderDashboard();if(dialogMode==='move'&&!$('dialog').classList.contains('hide'))moveBalance();firstLoad=false;unlockStock()}catch(e){if(seq!==loadSeq)return;connectState(false);if(firstLoad)$('stockrows').innerHTML='<tr><td colspan="11" class="emptymsg">'+esc(e.message)+'</td></tr>';if(propagate)throw e;if([401,403].includes(e.status))clearSession('Sessão encerrada ou acesso não autorizado.')}}
+// Busca livre: palavras em qualquer ordem, sem acentos ou pontuação; medidas numéricas exatas.
+function searchStockMatch(i,query){
+ const raw=norm(query).trim().replace(/\b(\d{1,3})(?:\.\d{3})+\b/g,m=>m.replace(/\./g,''));
+ if(!raw)return true;
+ const code=norm(i.codigo),th=Number(i.espessura),w=Number(i.largura),h=Number(i.comprimento);
+ const number=v=>Number(v.replace(',','.'));
+ const same=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-8;
+ let rest=raw, dimensionsOK=true;
+ rest=rest.replace(/(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)/g,(_,a,b)=>{
+  const x=number(a),y=number(b);
+  if(!((same(w,x)&&same(h,y))||(same(w,y)&&same(h,x))))dimensionsOK=false;
+  return ' ';
+ });
+ if(!dimensionsOK)return false;
+ // Um código inteiro ou seu prefixo deve continuar funcionando na pesquisa por código.
+ if(/^\d{3,}$/.test(raw)&&code.includes(raw))return true;
+ const words=norm([i.codigo,i.descricao,i.cor,i.material,i.categoria,i.local,i.observacoes].join(' ')).match(/[a-z0-9]+/g)||[];
+ const tokens=rest.match(/\d+(?:[.,]\d+)?|[a-z]+/g)||[];
+ return tokens.every((t,k)=>{
+  if(t==='mm')return true;
+  if(/^\d/.test(t)){
+   const n=number(t),explicitMM=tokens[k+1]==='mm';
+   // Números curtos representam espessura, e não parte de outra espessura ou código.
+   if(explicitMM||n<=50)return same(th,n);
+   return same(w,n)||same(h,n)||code.includes(t);
+  }
+  return words.some(v=>v.includes(t));
+ });
+}
+function renderStock(){const ch=items.filter(i=>i.ativo&&i.categoria==='CHAPA');$('mainCards').hidden=page!=='estoque';$('otherCards').hidden=page==='estoque';$('mainQty').textContent=online?fmt(ch.reduce((a,i)=>a+i.saldo,0)):'—';$('mainArea').textContent=online?fmt(ch.reduce((a,i)=>a+i.saldo*i.largura*i.comprimento/1e6,0))+' m² físicos · '+fmt(ch.reduce((a,i)=>a+disponivel(i),0))+' un. disponíveis':'';$('retCount').textContent=online?fmt(items.filter(i=>i.ativo&&i.categoria==='RETALHO').reduce((a,i)=>a+i.saldo,0)):'—';$('reservedCount').textContent=online&&reservasAtivas()?fmt(ch.reduce((a,i)=>a+Number(i.reservado||0),0)):'—';$('retCard').disabled=!online||!isAdmin;$('reservedCard').disabled=!online||!reservasAtivas();$('retalhoLocal').hidden=page!=='retalhos';document.querySelectorAll('th.reserva-col').forEach(el=>el.hidden=page==='retalhos');let cat=page==='retalhos'?'RETALHO':'CHAPA',active=items.filter(i=>i.ativo&&i.categoria===cat),zero=active.filter(i=>i.saldo===0);$('itemMetricLabel').textContent=page==='reservadas'?'Chapas reservadas':page==='estoque'?'Chapas para reposição':'Itens cadastrados';if($('itemMetricHint'))$('itemMetricHint').textContent=page==='reservadas'?'Unidades reservadas':page==='estoque'?'Saldo disponível no mínimo ou abaixo':'Referências ativas';$('kitems').textContent=fmt(page==='reservadas'?active.reduce((a,i)=>a+Number(i.reservado||0),0):page==='estoque'?active.filter(needsReplenishment).length:active.length);$('kqty').textContent=fmt(active.reduce((s,i)=>s+i.saldo,0));$('qtylabel').textContent=cat==='RETALHO'?'Retalhos em estoque':'Chapas em estoque';$('areaTotal').textContent=fmt(active.reduce((s,i)=>s+i.saldo*i.largura*i.comprimento/1e6,0))+' m² físicos' + (cat==='CHAPA'?' · '+fmt(active.reduce((s,i)=>s+disponivel(i),0))+' un. disponíveis':'');$('kzero').textContent=fmt(page==='estoque'?zero.filter(i=>i.ja_utilizado===true).length:zero.length);const n=active.filter(needsReplenishment).length; $('notice').classList.add('hide');$('noticetext').textContent=`Atenção: ${n} item(ns) precisam de reposição.`;$('buyhead').hidden=page!=='alertas';$('buytools').hidden=page!=='alertas';$('stockexport').hidden=page==='alertas';$('tablehint').textContent=page==='alertas'?'Somente chapas já utilizadas, com mínimo maior que zero. Comprar = mínimo + 1 − disponível. Exportação e impressão incluem a lista completa.':(cat==='CHAPA'?'Disponível = saldo físico − reservado. '+(reservasAtivas()?'':'Execute o SQL de reservas para habilitar o bloqueio. '):'Quantidades em unidades; dimensões em milímetros.');let q=norm($('search').value),cor=$('fcor').value,esp=$('fesp').value,fs=$('fstatus').value;let list=items.filter(i=>{if(page==='alertas'?i.categoria!=='CHAPA':i.categoria!==cat)return false;if(page==='estoque'&&(!i.ativo||i.saldo<=0))return false;if(page==='reservadas'&&(!i.ativo||!(i.reservado>0)))return false;if(page==='retalhos'&&(!i.ativo||i.saldo<=0))return false;if(page==='alertas'&&!needsReplenishment(i))return false;if(page!=='alertas'&&((fs==='ativos'&&!i.ativo)||(fs==='arquivados'&&i.ativo)||(fs==='baixo'&&(!i.ativo||i.saldo===0||i.minimo<=0||disponivel(i)>i.minimo))||(fs==='reservados'&&(!i.ativo||!i.reservado))||(fs==='zero'&&(!i.ativo||i.saldo!==0))))return false;return (!cor||i.cor===cor)&&(!esp||String(i.espessura)===esp)&&searchStockMatch(i,q)});if(page==='alertas')list.sort((a,b)=>disponivel(a)-disponivel(b)||a.codigo.localeCompare(b.codigo));$('stockrows').innerHTML=list.length?list.map(i=>{let [st,cl]=status(i);return `<tr><td><strong>${esc(i.codigo)}</strong><div class="muted">${esc(i.descricao)}</div></td><td>${esc(i.material)}<div class="muted">${esc(i.cor)}</div></td><td>${fmt(i.espessura)} mm</td><td>${fmt(i.largura)} × ${fmt(i.comprimento)}<div class="muted">${fmt(i.largura*i.comprimento/1e6)} m²/un.</div></td>${cat==='RETALHO'?`<td>${esc(i.local||'—')}</td>`:''}<td class="num stock">${fmt(i.saldo)}</td>${cat==='CHAPA'?`<td class="num reserved-cell"><button class="reserve-number ${i.reservado?'has-reserve':''}" type="button" onclick="openReservation(${i.id})" ${!i.ativo||!reservasAtivas()?'disabled':''} title="Gerenciar reserva">${i.reservado===null?'—':fmt(i.reservado)}</button></td><td class="reserve-note">${esc(i.observacao_reserva||'—')}</td><td class="num available-cell">${i.reservado===null?'—':fmt(disponivel(i))}</td>`:''}<td class="num">${minimumCell(i)}</td>${page==='alertas'?`<td class="num buyqty">${fmt(suggestedBuy(i))}</td>`:''}<td><span class="pill ${cl}">${st}</span></td><td><div class="rowactions">${i.ativo?`<button class="subtle" onclick="openMove(${i.id},'ENTRADA')" title="Entrada">+ Entrada</button><button class="secondary" onclick="openMove(${i.id},'SAÍDA')" title="Saída" ${disponivel(i)===0?'disabled':''}>− Saída</button>${cat==='CHAPA'?`<button class="secondary reserve-action" onclick="openReservation(${i.id})" ${!reservasAtivas()?'disabled':''}>Reservar</button>`:''}`:''}<button class="secondary" disabled title="Edição online pendente">Editar</button><button class="secondary" onclick="printLabel(${i.id})">Etiqueta</button><button class="secondary" onclick="showHistory(${i.id})" title="Histórico">Hist.</button></div></td></tr>`}).join(''):'<tr><td colspan="'+(page==='alertas'?12:page==='retalhos'?9:11)+'" class="emptymsg">'+(items.length?(page==='alertas'?'Nenhuma chapa para reposição nos filtros atuais.':'Nenhum item corresponde aos filtros.'):'Nenhum material cadastrado. Use o botão de novo cadastro.')+'</td></tr>';$('count').textContent=`${list.length} item(ns) exibido(s)`}
+function go(p){if(p==='painel')p='estoque';if(!['rapida','retalhos','busca','estoque','catalogo','alertas','reservadas','movimentos','dados'].includes(p))return;if(p!=='rapida')stopCamera();if(page!==p){$('search').value='';$('fcor').value='';$('fesp').value='';$('fstatus').value='ativos';}page=p;renderDashboard();$('rapidpage').hidden=p!=='rapida';if(p==='rapida'&&!kioskMode)setTimeout(()=>{if(!kioskMode&&page==='rapida')$('quickcode').focus()},50);document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===(['alertas','reservadas','retalhos'].includes(p)?'estoque':p)));$('stockpage').hidden=!['estoque','catalogo','alertas','reservadas','retalhos'].includes(p);$('dashboard').hidden=p!=='painel';$('searchpage').hidden=p!=='busca';$('newitem').textContent=p==='retalhos'?'+ Novo retalho':'+ Nova chapa';$('movpage').hidden=p!=='movimentos';$('datapage').hidden=p!=='dados';$('topactions').hidden=['dados','busca','rapida'].includes(p);const names={rapida:['Movimentação rápida','Escaneie o código e registre a movimentação.'],painel:['Visão geral','Controle de chapas, retalhos e reposição.'],retalhos:['Estoque de retalhos','Sobras reaproveitáveis organizadas por medida e localização.'],busca:['Busca inteligente de retalhos','Consulte retalhos por medidas e localização.'],estoque:['Estoque de Chapas',''],catalogo:['Catálogo de materiais','Todos os códigos de chapas, inclusive os que ainda não entraram no estoque.'],reservadas:['Chapas reservadas','Materiais com reserva ativa e respectivas observações.'],alertas:['Reposição de estoque','Itens com saldo igual ou inferior ao mínimo cadastrado.'],movimentos:['Movimentações','Consulte as entradas e saídas de materiais.'],dados:['Dados e backup','Exporte e proteja os registros da operação.']};$('title').textContent=names[p][0];$('subtitle').textContent=names[p][1];$('subtitle').hidden=p==='estoque';$('pageEyebrow').hidden=p==='estoque';$('tabletitle').textContent=p==='reservadas'?'Lista de chapas reservadas':p==='alertas'?'Itens para reposição':p==='retalhos'?'Inventário de retalhos':p==='catalogo'?'Catálogo de chapas':'Chapas em estoque físico';$('fstatus').hidden=['alertas','reservadas','retalhos'].includes(p);$('newitem').disabled=p!=='retalhos';$('newitem').title=p==='retalhos'?'Cadastrar retalho':'Cadastro de chapas ainda não habilitado';$('newitem').onclick=()=>p==='retalhos'?openRetalho():openItem();$('fstatus').querySelector('option[value=zero]').hidden=p==='estoque';$('fstatus').querySelector('option[value=arquivados]').hidden=p==='estoque';if(p==='movimentos')loadMoves();else if(p==='dados')showNetwork();else if(p==='busca')renderSearch();else if(p==='painel')renderDashboard();else renderStock()}
+async function loadMoves(){let seq=++moveSeq;try{let qs=new URLSearchParams({pagina:mpage,busca:$('msearch').value,tipo:$('mtype').value,item:historyItem});let d=await api('/api/movimentos?'+qs);if(seq!==moveSeq)return;$('clearitem').hidden=!historyItem;$('movrows').innerHTML=d.movimentos.length?d.movimentos.map(m=>`<tr><td>${esc(dt(m.data))}</td><td><strong>${esc(m.codigo)}</strong><div class="muted">${esc(m.cor)} · ${fmt(m.espessura)} mm</div></td><td><span class="pill ${m.tipo==='SAÍDA'?'empty':''}">${m.tipo}</span></td><td class="num">${m.tipo==='SAÍDA'?'−':'+'}${fmt(m.quantidade)}</td><td class="num">${fmt(m.anterior)}</td><td class="num stock">${fmt(m.posterior)}</td><td>${esc(m.responsavel)}</td><td>${esc(m.referencia||'—')}${Number(m.reserva_entrada)>0?`<div class="muted">Reserva na entrada: ${fmt(m.reserva_entrada)} un. — ${esc(m.observacao_reserva_entrada||'')}</div>`:''}<div class="muted">${esc(m.motivo||'')}</div></td></tr>`).join(''):'<tr><td colspan="8" class="emptymsg">Nenhuma movimentação encontrada.</td></tr>';$('mcount').textContent=`${d.total} registro(s) · Página ${mpage} de ${Math.max(1,Math.ceil(d.total/50))}`;$('prev').disabled=mpage<=1;$('next').disabled=mpage*50>=d.total}catch(e){if(seq===moveSeq)$('movrows').innerHTML='<tr><td colspan="8" class="emptymsg">'+esc(e.message)+'</td></tr>'}}
+function showHistory(id){historyItem=String(id);mpage=1;$('msearch').value='';$('mtype').value='';go('movimentos')}
+function field(label,name,value='',type='text',extra='',wide=false){return `<label class="${wide?'wide':''}">${label}<input type="${type}" name="${name}" value="${esc(value)}" ${extra}></label>`}
+function showDialog(title,html,mode){dialogMode=mode;$('dialogtitle').textContent=title;$('dialogbody').innerHTML=html+'<div class="error hide" id="formerror" role="alert"></div>';$('dialog').classList.remove('hide');$('save').disabled=false;$('save').textContent=mode==='move'?'Registrar movimentação':'Salvar cadastro';setTimeout(()=>$('dialogbody').querySelector('input,select')?.focus(),30)}
+function closeDialog(){if(!busy){if(dialogMode==='retalho'&&retalhoPending){toast('Confirme o cadastro pendente repetindo o envio com os mesmos dados.',true);return;}$('dialog').classList.add('hide');if(dialogMode==='retalho')retalhoRequest=null;}}
+let retalhoRequest=null,retalhoPending=null;
+function openRetalho(){if(!online||!isAdmin||kioskMode){toast('Acesso administrativo e conexão necessários.',true);return}if(busy)return;editing=null;retalhoRequest=retalhoRequest||makeUUID();showDialog('Cadastrar retalho',`<div class="formgrid"><div class="wide"><button type="button" class="secondary" onclick="if(!busy&&!retalhoPending){closeDialog();go('retalhos')}">Consultar retalhos em estoque</button></div><div class="wide balance">Código automático ao salvar · 1 peça por cadastro</div><label class="wide">Buscar matéria-prima<input id="retSearch" type="search" placeholder="Ex.: acrílico cristal 3 ou código" autocomplete="off"></label><label class="wide">Matéria-prima de origem *<select id="retSource" name="origem" required></select></label><div class="wide muted" id="retInfo"></div>${field('Largura (mm) *','largura','','number','required min="0.001" max="100000" step="0.001"')}${field('Comprimento (mm) *','comprimento','','number','required min="0.001" max="100000" step="0.001"')}<p class="wide">Material, cor e espessura serão copiados da matéria-prima selecionada. Não altera o saldo das chapas inteiras.</p></div>`,'retalho');$('save').textContent='Cadastrar retalho';const filter=()=>{const list=items.filter(i=>i.ativo&&i.categoria==='CHAPA'&&searchStockMatch(i,$('retSearch').value));const old=$('retSource').value;$('retSource').innerHTML='<option value="">Selecione a matéria-prima</option>'+list.map(i=>`<option value="${esc(i.codigo)}">${esc(i.codigo)} — ${esc(i.descricao)} · ${fmt(i.espessura)} mm · ${fmt(i.largura)} × ${fmt(i.comprimento)}</option>`).join('');if(list.some(i=>i.codigo===old))$('retSource').value=old;else if(list.length===1)$('retSource').value=list[0].codigo;previewRetalho()};$('retSearch').addEventListener('input',filter);$('retSource').addEventListener('change',previewRetalho);filter();}
+function previewRetalho(){const i=items.find(i=>i.codigo===$('retSource').value);$('retInfo').textContent=i?i.material+' · '+i.cor+' · '+fmt(i.espessura)+' mm':'';}
+function openItem(id){toast('Cadastro e edição online serão habilitados na próxima etapa.',true);return;editing=id?items.find(i=>i.id===id):null;let i=editing||{};showDialog(editing?'Editar material':page==='retalhos'?'Cadastrar novo retalho':'Cadastrar nova chapa',`<div class="formgrid"><input type="hidden" name="categoria" value="${editing?i.categoria:page==='retalhos'?'RETALHO':'CHAPA'}">${field('Código / SKU *','codigo',i.codigo??(page==='retalhos'?'RET-'+makeKey().slice(0,10).toUpperCase():''),'text','required maxlength="60" '+(editing||page==='retalhos'?'readonly':''))}${field('Descrição *','descricao',i.descricao,'text','required maxlength="180"')}${field('Material *','material',i.material||'Acrílico','text','required maxlength="80"')}${field('Cor *','cor',i.cor,'text','required maxlength="80"')}${field('Espessura (mm) *','espessura',i.espessura,'number','required min="0.001" step="0.001"')}${field('Localização','local',i.local,'text','maxlength="100" placeholder="Ex.: Estante A / Posição 03"')}${field('Largura (mm) *','largura',i.largura,'number','required min="0.001" step="0.001"')}${field('Comprimento (mm) *','comprimento',i.comprimento,'number','required min="0.001" step="0.001"')}${field('Estoque mínimo (un.) *','minimo',i.minimo??0,'number','required min="0" step="1"')}${editing?`<label>Saldo atual (somente leitura)<input value="${esc(fmt(i.saldo))}" readonly><small>Use entrada ou saída para alterar o saldo.</small></label>`:field('Saldo inicial (un.) *','saldo',page==='retalhos'?1:0,'number',page==='retalhos'?'readonly':'required min="0" step="1"')}${editing?'':field('Responsável pelo saldo inicial','responsavel',operator,'text','maxlength="100" placeholder="Obrigatório se saldo inicial > 0"',true)}<label class="wide">Observações<textarea name="observacoes" maxlength="500">${esc(i.observacoes||'')}</textarea></label>${editing?`<div class="wide"><button type="button" class="${i.ativo?'danger':'secondary'}" onclick="archiveItem()">${i.ativo?'Arquivar item (saldo zero)':'Reativar item'}</button></div>`:''}</div>`,'item')}
+function makeKey(){return makeUUID()}
+function moveOption(i){return `<option value="${i.id}">${esc(i.categoria)} | ${esc(i.codigo)} — ${esc(i.descricao)} / ${esc(i.cor)} / ${fmt(i.espessura)} mm | ${fmt(i.largura)} × ${fmt(i.comprimento)} | Disponível: ${fmt(disponivel(i))} / Saldo: ${fmt(i.saldo)}</option>`}
+function filterMoveItems(preferred=null){
+ const search=$('movesearch'),select=$('moveitem'),query=search.value.trim();
+ const matches=items.filter(i=>i.ativo&&(moveType!=='SAÍDA'||disponivel(i)>0)&&searchStockMatch(i,query));
+ select.innerHTML='<option value="" disabled>Selecione o material…</option>'+matches.map(moveOption).join('');
+ const chosen=matches.find(i=>i.id===preferred)||(query&&matches.length===1?matches[0]:null);
+ select.value=chosen?String(chosen.id):'';
+ select.size=query&&matches.length>1?Math.min(5,matches.length+1):1;
+ select.disabled=!matches.length;
+ $('moveitemcount').textContent=matches.length?`${matches.length} material(is) encontrado(s)${chosen?' · Material selecionado.':query?' · Selecione na lista abaixo.':''}`:'Nenhum material encontrado. Altere a busca.';
+ moveBalance();
+}
+function openMove(id,type='ENTRADA'){
+ if(!online){toast('Aguarde a conexão com o banco online.',true);return}if(!items.some(i=>i.ativo)){toast('Nenhum material ativo disponível.',true);return}
+ moveKey=makeKey();moveType=type;
+ showDialog('Registrar movimentação',`<div class="formgrid"><div class="wide move-picker"><label for="movesearch">Buscar material *</label><input id="movesearch" type="search" autocomplete="off" placeholder="Ex.: cristal 3, preto 2, MDF 6 ou código" aria-controls="moveitem" aria-describedby="moveitemcount"><div class="muted" id="moveitemcount" aria-live="polite"></div><select name="id" id="moveitem" aria-label="Material encontrado" required onchange="moveBalance()"></select></div><div class="wide balance" id="balance"></div><div class="wide switch"><button type="button" id="inbtn" onclick="setType('ENTRADA')">+ Entrada</button><button type="button" class="out" id="outbtn" onclick="setType('SAÍDA')">− Saída</button></div>${field('Quantidade (un.) *','quantidade','','number','required min="1" step="1"')}<label id="moveNF">Número da NF<input name="referencia" type="text" inputmode="numeric" maxlength="120" placeholder="Ex.: 12345"></label><div class="wide" id="moveReserve" hidden><div class="formgrid">${field('Reservado nesta entrada (un.)','reserva_entrada','0','number','min="0" step="1"',true)}<label class="wide">Observação da reserva<textarea name="observacao_reserva_entrada" maxlength="500" placeholder="Ex.: OP 1548 — cliente"></textarea><small>Informe quantas das chapas recebidas devem ficar reservadas. As reservas anteriores serão mantidas.</small></label></div></div></div>`,'move');
+ filterMoveItems(id);setType(type);
+ $('movesearch').addEventListener('input',()=>filterMoveItems());
+ $('movesearch').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();if($('moveitem').disabled)return;if(e.key==='Enter'&&$('moveitem').value)$('form').elements.quantidade.focus();else $('moveitem').focus()}});
+ $('moveitem').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('moveitem').size>1){e.preventDefault();if($('moveitem').value)$('form').elements.quantidade.focus()}});
+ ['quantidade','reserva_entrada','observacao_reserva_entrada'].forEach(n=>$('form').elements[n].addEventListener('input',moveBalance));
+ if(id&&$('moveitem').value)setTimeout(()=>{if(!$('dialog').classList.contains('hide')&&$('moveitem')?.value===String(id))$('form').elements.quantidade.focus()},50);
+}
+function setType(t){moveType=t;$('inbtn').classList.toggle('on',t==='ENTRADA');$('outbtn').classList.toggle('on',t==='SAÍDA');filterMoveItems(Number($('moveitem').value)||null)}
+function moveBalance(){
+ const f=$('form').elements,i=items.find(i=>i.id===Number($('moveitem')?.value));
+ const entry=moveType==='ENTRADA',reserve=entry&&i?.categoria==='CHAPA';
+ $('moveNF').hidden=!entry;f.referencia.disabled=!entry;
+ $('moveReserve').hidden=!reserve;f.reserva_entrada.disabled=!reserve;f.observacao_reserva_entrada.disabled=!reserve;
+ const q=Number(f.quantidade.value||0),r=reserve?Number(f.reserva_entrada.value||0):0,obs=reserve?f.observacao_reserva_entrada.value.trim():'';
+ f.observacao_reserva_entrada.required=reserve&&r>0;
+ if(reserve)f.reserva_entrada.max=String(Math.max(0,q));
+ if(!i){$('save').disabled=true;$('balance').style.color='';$('balance').textContent='Selecione um material para consultar o saldo.';return}
+ const post=i.saldo+(entry?q:-q),totalReserved=Number(i.reservado||0)+r,free=post-totalReserved;
+ let error='';
+ if(!reservasAtivas())error='Execute a atualização SQL de reservas antes de movimentar.';
+ else if(!Number.isSafeInteger(q)||q<1||q>100000000)error='Informe uma quantidade inteira positiva.';
+ else if(!entry&&q>disponivel(i))error='Retirada bloqueada: quantidade superior ao saldo disponível.';
+ else if(entry&&(post>100000000||(i.categoria==='RETALHO'&&post>1)))error='Limite de estoque excedido.';
+ else if(reserve&&(!Number.isSafeInteger(r)||r<0||r>q))error='A reserva não pode ser maior que a quantidade recebida.';
+ else if(reserve&&r>0&&!obs)error='Informe a observação da reserva (OP, cliente ou motivo).';
+ else if(reserve&&r===0&&obs)error='Informe a quantidade reservada ou limpe a observação.';
+ $('save').disabled=busy||!online||!!error;
+ $('balance').innerHTML=`Saldo físico: <strong>${fmt(i.saldo)}</strong> · Reservado: <strong>${fmt(i.reservado||0)}</strong> · Disponível: <strong>${fmt(disponivel(i))}</strong><br>Após a operação: saldo <strong>${fmt(post)}</strong> · reservado <strong>${fmt(totalReserved)}</strong> · disponível <strong>${fmt(free)}</strong><div class="muted">${esc(error||'O saldo será conferido novamente ao registrar.')}</div>`;
+ $('balance').style.color=error&&q>0?'#b42318':'';
+}
+let reservationSnapshot=null;
+let minimumSnapshot=null;
+function minimumCell(i){const label=i.minimo>0?fmt(i.minimo):'<span class="min-unset">Não definido</span>';return i.ativo&&i.categoria==='CHAPA'&&isAdmin&&!kioskMode?`<button type="button" class="minimum-edit" title="Editar estoque mínimo" aria-label="Editar estoque mínimo de ${esc(i.codigo)}" onclick="openMinimum(${i.id})" ${online?'':'disabled'}>${label} <span aria-hidden="true">✎</span></button>`:label;}
+function openMinimum(id){if(!online||!isAdmin||kioskMode){toast('Acesso administrativo e conexão necessários.',true);return}const i=items.find(x=>x.id===id&&x.ativo&&x.categoria==='CHAPA');if(!i)return;minimumSnapshot={...i};editing=null;showDialog('Editar estoque mínimo',`<div class="balance"><strong>${esc(i.codigo)} — ${esc(i.descricao)}</strong><br>${fmt(i.espessura)} mm · ${fmt(i.largura)} × ${fmt(i.comprimento)} mm<br>Mínimo atual: ${i.minimo>0?fmt(i.minimo)+' un.':'Não definido'}</div><div class="formgrid">${field('Novo estoque mínimo (unidades) *','minimo',i.minimo>0?i.minimo:'','number','required min="1" max="2147483647" step="1"',true)}<p class="wide">O alerta de reposição usa o saldo disponível. Esta alteração não modifica o saldo, as reservas ou o histórico.</p></div>`,'minimum');$('save').textContent='Salvar mínimo';}
+function openReservation(id){if(!online||!reservasAtivas()){toast('Execute a atualização SQL de reservas e aguarde a conexão.',true);return}const i=items.find(x=>x.id===id&&x.ativo&&x.categoria==='CHAPA');if(!i)return;reservationSnapshot={...i};editing=null;showDialog('Reservar / liberar chapas',`<div class="balance"><strong>${esc(i.codigo)} — ${esc(i.descricao)}</strong><br>${fmt(i.espessura)} mm · ${fmt(i.largura)} × ${fmt(i.comprimento)} mm<br>Saldo físico: ${fmt(i.saldo)} · Reservado: ${fmt(i.reservado)} · Disponível: ${fmt(disponivel(i))}</div><div class="formgrid">${field('Total reservado (un.) *','reservado',i.reservado,'number','required min="0" max="'+i.saldo+'" step="1"',true)}<label class="wide">Observação da reserva (obrigatória se maior que zero)<textarea name="observacao" maxlength="500" placeholder="Ex.: 2 chapas para OP 1234">${esc(i.observacao_reserva||'')}</textarea><small>Informe a OP, cliente ou motivo. Para várias OPs, detalhe a quantidade de cada uma. Para liberar parte, reduza o total e atualize a observação. Para liberar tudo, informe zero.</small></label><div class="wide balance" id="reservepreview"></div><div class="wide"><button type="button" class="secondary" onclick="$('form').elements.reservado.value=0; $('form').elements.observacao.value=''; reservationPreview()">Liberar toda a reserva</button></div></div>`,'reserve');$('save').textContent='Salvar reserva';$('form').elements.reservado.addEventListener('input',reservationPreview);$('form').elements.observacao.addEventListener('input',reservationPreview);reservationPreview();}
+function reservationPreview(){let f=$('form').elements,i=reservationSnapshot,q=Number(f.reservado.value),valid=f.reservado.value!==''&&Number.isInteger(q)&&q>=0&&q<=i.saldo&&(q===0||f.observacao.value.trim()!=='');$('reservepreview').textContent='Disponível após a reserva: '+fmt(i.saldo-q)+' un.';$('save').disabled=busy||!valid;f.observacao.required=q>0;}
+
+async function archiveItem(){if(!editing||busy)return;if(!confirm(editing.ativo?'Arquivar este item? O histórico será preservado.':'Reativar este item?'))return;busy=true;$('save').disabled=true;try{await api('/api/arquivar',{id:editing.id,ativo:!editing.ativo});busy=false;closeDialog();await load();toast('Cadastro atualizado.')}catch(e){$('formerror').textContent=e.message;$('formerror').classList.remove('hide')}finally{busy=false;$('save').disabled=false}}
+
+function renderDashboard(){const c=items.filter(i=>i.ativo&&i.categoria==='CHAPA'),n=c.filter(needsReplenishment).length,unset=c.filter(i=>i.minimo<=0).length,banner=$('dashReplenishment');const show=online&&page==='estoque'&&n>0;banner.hidden=!show;banner.disabled=!show;banner.dataset.state='alert';$('dashReplenishmentText').textContent=show?`Atenção: ${n} item(ns) precisam de reposição.`:'';$('dashReplenishmentHint').textContent=show?`Clique para visualizar a lista de compras (saldo disponível).${unset?' '+unset+' referência(s) sem mínimo definido.':''}`:'';}
+
+function renderSearch(){let w=Number($('sw').value),h=Number($('sh').value),mat=$('smaterial').value,cor=$('scor').value,esp=$('sesp').value,rot=$('srotate').checked;let result=items.filter(i=>i.ativo&&i.categoria==='RETALHO'&&i.saldo>0&&w>0&&h>0&&(!mat||i.material===mat)&&(!cor||i.cor===cor)&&(!esp||String(i.espessura)===esp)&&((i.largura>=w&&i.comprimento>=h)||(rot&&i.largura>=h&&i.comprimento>=w))).sort((a,b)=>a.largura*a.comprimento-b.largura*b.comprimento);$('searchrows').innerHTML=result.length?result.map((i,n)=>`<tr><td><strong>${esc(i.codigo)}</strong><div class="muted">${esc(i.material)} · ${esc(i.cor)} · ${fmt(i.espessura)} mm</div>${n===0?'<span class="pill">Menor área</span>':''}</td><td>${fmt(i.largura)} × ${fmt(i.comprimento)} mm</td><td>${esc(i.local||'—')}</td><td>${fmt(i.saldo)}</td><td><button class="secondary" onclick="openMove(${i.id},'SAÍDA')">− Saída</button></td></tr>`).join(''):'<tr><td colspan="5" class="emptymsg">Nenhum retalho compatível.</td></tr>';$('searchcount').textContent=result.length+' referência(s) compatível(is).'}
+function qrSVG(code){const q=new MAQR(-1,MAQRE.M);q.addData(code);q.make();let n=q.getModuleCount(),d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="${d}" fill="black"/></svg>`}
+let labelPrintActive=false;
+function printLabel(id,defaultQty=1){
+ if(labelPrintActive)return;
+ const i=items.find(x=>x.id===id);if(!i)return;
+ const input=prompt('Quantidade de etiquetas (Elgin L42-DT, 100 × 50 mm)',String(defaultQty));if(input===null)return;
+ const q=Number(input);if(!Number.isInteger(q)||q<1||q>500){toast('Informe de 1 a 500 etiquetas por impressão.',true);return}
+
+ const label=`<section class="label"><div class="qr">${qrSVG(i.codigo)}</div><div class="info"><div class="brandline">MA | ESTOQUE DE ${i.categoria==='RETALHO'?'RETALHOS':'CHAPAS'}</div><div class="code">${esc(i.codigo)}</div><div class="desc">${esc(i.categoria==='RETALHO'?i.material+' '+i.cor:i.descricao)}</div><div class="thickness">${fmt(i.espessura)} mm</div><div class="dimensions">${fmt(i.largura)} × ${fmt(i.comprimento)} mm</div></div></section>`;
+ const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>MA | Etiquetas Elgin</title><style id="pageSize">@page{size:100mm 50mm;margin:0}</style><style>
+ *{box-sizing:border-box}html,body{margin:0;color:#000;background:#fff;font-family:Arial,sans-serif}.toolbar{padding:12px;background:#edf5f6;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}.toolbar button,.toolbar select{font:inherit;padding:8px}.toolbar button{cursor:pointer}.sheet{display:block}.label{width:100mm;height:50mm;padding:3mm;display:flex;align-items:center;gap:2mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.label:last-child{break-after:auto;page-break-after:auto}.qr{width:35mm;height:35mm;flex:none}.qr svg{width:100%;height:100%;display:block}.info{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.12}.brandline{font-size:9pt;font-weight:700;margin-bottom:1mm}.code{font-size:19pt;font-weight:800;margin-bottom:1mm}.desc{font-size:12pt;font-weight:700;margin-bottom:1mm}.thickness{font-size:17pt;font-weight:800;margin-bottom:1mm}.dimensions{font-size:11pt;font-weight:700}@media screen{body{background:#f1f3f4}.label{background:white;outline:1px solid #ccc;margin:12px auto}}@media print{.toolbar{display:none!important}html,body,.sheet{margin:0!important;padding:0!important;background:white}.label{margin:0;outline:0}}
+ </style></head><body><div class="sheet">${label.repeat(q)}</div></body></html>`;
+ labelPrintActive=true;
+ const frame=document.createElement('iframe');frame.title='Impressão de etiquetas';frame.style.cssText='position:fixed;left:-10000px;top:0;width:100mm;height:50mm;border:0;';
+ let started=false;
+ const finish=()=>{labelPrintActive=false;frame.remove();};
+ frame.addEventListener('load',()=>{if(started)return;started=true;const win=frame.contentWindow;try{win.addEventListener('afterprint',finish,{once:true});win.focus();win.print();}catch(e){finish();toast('Não foi possível abrir a impressão: '+e.message,true);}}, {once:true});
+ frame.srcdoc=html;document.body.appendChild(frame);
+}
+['smaterial','scor','sesp','sw','sh','srotate'].forEach(id=>$(id).addEventListener('input',renderSearch));
+
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;$('save').disabled=true;$('formerror').classList.add('hide');let d=Object.fromEntries(new FormData(e.target));let labelID=0,labelQty=0,retCode='';try{if(dialogMode==='retalho'){const w=Number(d.largura),h=Number(d.comprimento);if(!online||!isAdmin||!d.origem||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>100000||h>100000)throw Error('Selecione a matéria-prima e informe medidas válidas.');const args={p_origem:d.origem,p_largura:w,p_comprimento:h,p_local:'',p_chave:retalhoRequest};const signature=JSON.stringify(args);if(retalhoPending&&retalhoPending!==signature)throw Error('Repita os mesmos dados do cadastro pendente.');retalhoPending=signature;let created;try{created=await rpc('ma_cadastrar_retalho',args)}catch(e){if(!e.uncertain)retalhoPending=null;else e.message+=' Repita o envio com os mesmos dados para confirmar sem duplicar.';throw e}retalhoPending=null;retCode=String(created.codigo);labelID=Number(created.id);labelQty=1;const newItem=rowItem(created);if(!items.some(i=>i.id===newItem.id))items.push(newItem);}else if(dialogMode==='minimum'){const i=minimumSnapshot,q=Number(d.minimo);if(!online||!isAdmin||kioskMode||!i||!d.minimo||!Number.isSafeInteger(q)||q<1||q>2147483647)throw Error('Informe um estoque mínimo inteiro e maior que zero.');await rpc('ma_definir_minimo',{p_codigo:i.codigo,p_minimo:q,p_versao:i.versao});}else if(dialogMode==='reserve'){const i=reservationSnapshot,q=Number(d.reservado);if(!online||!i||d.reservado===''||!Number.isInteger(q)||q<0||q>i.saldo||(q>0&&!d.observacao.trim()))throw Error('Informe quantidade válida e observação da reserva.');await rpc('ma_reservar',{p_codigo:i.codigo,p_reservado:q,p_observacao:d.observacao,p_versao:i.versao});}else if(dialogMode==='move'){d.tipo=moveType;d.chave=moveKey;await api('/api/movimentos',d);if(d.tipo==='ENTRADA'){labelID=Number(d.id);labelQty=Number(d.quantidade)}void 0}else if(editing){d.id=editing.id;d.versao=editing.versao;await api('/api/editar',d)}else {let created=await api('/api/itens',d);labelID=created.id;labelQty=d.categoria==='RETALHO'?1:Math.max(1,Number(d.saldo)||1)}busy=false;closeDialog();await load();if(page==='movimentos')await loadMoves();toast(dialogMode==='retalho'?'Retalho '+retCode+' cadastrado.':dialogMode==='minimum'?'Estoque mínimo atualizado.':dialogMode==='reserve'?'Reserva atualizada.':dialogMode==='move'?'Movimentação registrada.':'Cadastro salvo.');if(labelID&&confirm('Imprimir etiquetas agora?'))printLabel(labelID,labelQty)}catch(err){$('formerror').textContent=err.message;$('formerror').classList.remove('hide')}finally{busy=false;if(!$('dialog').classList.contains('hide')&&dialogMode==='reserve')reservationPreview();else if(!$('dialog').classList.contains('hide')&&dialogMode==='move')moveBalance();else $('save').disabled=false}});
+let isAdmin=false,counts={},qrBusy=false,qrStream=null,qrTimer=null,lastCode='',lastAt=0,quickRetry=null,awaitingCameraClear=false,eventSource=null;
+function showNetwork(){$('whoami').textContent=state.operador}
+function addOperator(){toast('O responsável é o usuário autenticado.',true)}
+async function reverseMove(){toast('Estorno online ainda não habilitado.',true)}
+let audioCtx;function sound(ok){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=ok?880:180;g.gain.value=.1;o.start();o.stop(audioCtx.currentTime+.15)}catch{}try{if(navigator.vibrate)navigator.vibrate(ok?100:[100,60,100])}catch{}}
+function quickMessage(msg,ok){$('quickstatus').dataset.result=ok?'ok':'bad';$('quickstatus').textContent=msg;$('quickstatus').style.color=ok?'#087e82':'#b42318';sound(ok)}
+async function quickScan(raw,source='keyboard'){let code=String(raw).trim().toUpperCase(),type=kioskMode?'SAÍDA':$('quicktype').value;if(!code||qrBusy)return;if(kioskMode&&!persistence){quickMessage('Armazenamento indisponível. Nenhuma retirada registrada.',false);return;}if(code===lastCode&&Date.now()-lastAt<1300){quickMessage('Leitura repetida ignorada. Aguarde um instante.',false);$('quickcode').value='';return}qrBusy=true;try{let d=await api('/api/itens');let i=d.itens.find(x=>x.ativo&&x.codigo.toUpperCase()===code);if(!i)throw Error('Código não encontrado: '+code);$('quickresult').innerHTML=`<div class="balance"><strong>${esc(i.codigo)} — ${esc(i.descricao)}</strong><br>${esc(i.cor)} · ${fmt(i.espessura)} mm · ${fmt(i.largura)} × ${fmt(i.comprimento)} mm<br>Saldo: <b>${i.saldo}</b> un. | Local: ${esc(i.local||'—')}</div>`;if(type==='CONSULTA'){quickMessage('Material localizado.',true)}else if(type==='INVENTARIO'){counts[i.codigo]=(counts[i.codigo]||0)+1;renderCount();quickMessage('Contagem: '+counts[i.codigo]+' un.',true)}else{if(!kioskMode&&$('quickmode').value==='confirm'&&!confirm(`${type} de 1 un. — ${i.descricao} (${i.codigo})?`))return;let signature=code+'|'+type;let key=quickRetry?.signature===signature?quickRetry.key:makeKey();quickRetry={signature,key};let r=await api('/api/movimentos',{id:i.id,tipo:type,quantidade:1,motivo:'',referencia:kioskMode?'Terminal de retirada':'',responsavel:kioskMode?'Terminal do estoque':state.operador,chave:key});quickRetry=null;if(kioskMode){kioskCount++;$('kioskcount').textContent='Retiradas nesta sessão: '+kioskCount;}quickMessage(type+' registrada. Saldo: '+r.saldo+' un.',true);$('quickresult').innerHTML+=`<p><strong>Saldo após movimentação: ${r.saldo}</strong></p>`;await load()}lastCode=code;lastAt=Date.now()}catch(e){quickMessage(e.message,false)}finally{qrBusy=false;$('quickcode').value='';if(source==='keyboard')$('quickcode').focus()}}
+$('quickform').addEventListener('submit',e=>{e.preventDefault();quickScan($('quickcode').value)});$('quicktype').addEventListener('change',()=>{$('inventorybox').hidden=$('quicktype').value!=='INVENTARIO';$('quickresult').innerHTML='';$('quickstatus').textContent='';$('quickcode').focus()});
+function renderCount(){$('countrows').innerHTML=Object.entries(counts).map(([code,q])=>{let i=items.find(a=>a.codigo===code);return `<p><b>${esc(code)}</b> — ${esc(i?.descricao||'')} | Contado: ${q} | Sistema: ${i?.saldo??'—'} | Diferença: ${q-(i?.saldo||0)}</p>`}).join('')}
+function downloadCount(){let a=['Código;Contado;Sistema;Diferença',...Object.entries(counts).map(([code,q])=>{let n=items.find(i=>i.codigo===code)?.saldo||0;return `${code};${q};${n};${q-n}`})];let url=URL.createObjectURL(new Blob(['\ufeff'+a.join('\r\n')],{type:'text/csv'})),link=document.createElement('a');link.href=url;link.download='contagem.csv';link.click();URL.revokeObjectURL(url)}
+let cameraGeneration=0;
+async function startCamera(){stopCamera();const gen=cameraGeneration;if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){quickMessage('Câmera indisponível neste navegador ou endereço. Digite o código ou use um leitor físico.',false);return}if(!window.BarcodeDetector){quickMessage('Este navegador não oferece leitura QR nativa. Digite o código ou use um leitor físico.',false);return}try{if(BarcodeDetector.getSupportedFormats&&!(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))throw Error('Leitura QR não suportada neste aparelho.');let det=new BarcodeDetector({formats:['qr_code']});let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(gen!==cameraGeneration){stream.getTracks().forEach(t=>t.stop());return}qrStream=stream;let v=$('qrvideo');v.srcObject=qrStream;v.hidden=false;await v.play();if(gen!==cameraGeneration)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume()}catch{}let clearSince=0,detecting=false;awaitingCameraClear=false;$('quickstatus').textContent='Câmera pronta. Aponte para uma etiqueta.';$('quickstatus').dataset.result='';$('quickstatus').style.color='';qrTimer=setInterval(async()=>{if(qrBusy||detecting||!qrStream||gen!==cameraGeneration)return;detecting=true;try{let r=await det.detect(v);if(gen!==cameraGeneration)return;if(!r.length){if(!clearSince)clearSince=Date.now();if(Date.now()-clearSince>=700)awaitingCameraClear=false;return}clearSince=0;if(awaitingCameraClear)return;if(r.length!==1){$('quickstatus').textContent='Mostre apenas um QR Code por vez.';$('quickstatus').dataset.result='';$('quickstatus').style.color='';return}awaitingCameraClear=true;await quickScan(r[0].rawValue,'camera')}catch{}finally{detecting=false}},250)}catch(e){if(gen===cameraGeneration){stopCamera();quickMessage('Não foi possível abrir a câmera: '+e.message,false)}}}
+function stopCamera(){cameraGeneration++;if(qrTimer)clearInterval(qrTimer);qrTimer=null;if(qrStream)qrStream.getTracks().forEach(t=>t.stop());qrStream=null;if($('qrvideo')){$('qrvideo').srcObject=null;$('qrvideo').hidden=true}}
+let kioskMode=false,kioskCount=0;
+function enterKiosk(){toast('Use o terminal de retirada separado. Integração do celular pendente.',true);return;if(kioskMode)return;closeDialog();kioskMode=true;document.body.classList.add('kiosk');if(location.hash!=='#retirada')location.hash='retirada';go('rapida');$('quicktype').value='SAÍDA';$('quickmode').value='auto';$('inventorybox').hidden=true;$('quickcode').value='';$('quickresult').innerHTML='';$('quickstatus').textContent='Aguardando leitura.';$('quickstatus').dataset.result='';$('quickstatus').style.color='';$('kioskmanual').open=false;$('quickform').querySelector('button').textContent='Dar baixa de 1 unidade';}
+function exitKiosk(){if(qrBusy||!confirm('Sair do terminal de retirada e voltar ao sistema completo?'))return;leaveKiosk();}
+function leaveKiosk(){stopCamera();kioskMode=false;document.body.classList.remove('kiosk');if(location.hash==='#retirada')location.hash='';$('quickmode').value='confirm';$('quicktype').value='SAÍDA';$('quickform').querySelector('button').textContent='Registrar / consultar';$('kioskmanual').open=true;go('estoque');}
+window.addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
+$('photoqr').addEventListener('change',async e=>{try{if(!window.BarcodeDetector)throw Error('Leitura de foto não suportada neste navegador.');let f=e.target.files[0];if(!f)return;let b=await createImageBitmap(f);let r=await new BarcodeDetector({formats:['qr_code']}).detect(b);b.close();if(!r.length)throw Error('QR Code não encontrado na foto.');await quickScan(r[0].rawValue,'photo')}catch(e){quickMessage(e.message,false)}finally{e.target.value=''}});
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='movimentos'){historyItem='';mpage=1}go(b.dataset.page)}));['search','fcor','fesp','fstatus'].forEach(id=>$(id).addEventListener('input',renderStock));let searchTimer;['msearch','mtype'].forEach(id=>$(id).addEventListener('input',()=>{mpage=1;clearTimeout(searchTimer);searchTimer=setTimeout(loadMoves,220)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});startupStock();setInterval(()=>{if(session&&!document.hidden&&!restoring&&!loginBusy){load();if(page==='movimentos')loadMoves()}},5000);document.addEventListener('visibilitychange',()=>{if(session&&!document.hidden&&!restoring&&!loginBusy){load();if(page==='movimentos')loadMoves()}});
+window.addEventListener('storage',e=>{if(e.key!==AUTH_STORE&&e.key!==null)return;if(session&&!loginBusy&&!restoring){const d=savedSession();if(!d||!sameUser(session,d))clearSession('Sessão encerrada ou alterada neste navegador.',true);}});
+restoreSession();
+</script><script>if ('serviceWorker' in navigator && location.protocol === 'https:') {window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('PWA:',e)));}</script></body></html>
